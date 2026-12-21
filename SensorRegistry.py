@@ -4,7 +4,7 @@
 # In[1]:
 
 
-get_ipython().system('pip install pandas')
+# get_ipython().system('pip install pandas')
 
 
 # In[2]:
@@ -18,8 +18,12 @@ import math
 # In[3]:
 
 
-sensors_path=r'C:\UNIVERSITY\PYTHON PROGRAMING\ENG_STUDENT_FINAL\ENG_STUDENT_FINAL\ENG_STUDENT_FINAL\SHARED_DATA\sensors.csv'
-configurations_path =r"C:\UNIVERSITY\PYTHON PROGRAMING\ENG_STUDENT_FINAL\ENG_STUDENT_FINAL\ENG_STUDENT_FINAL\SHARED_DATA\config.json"
+sensors_path = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\sensors.csv"
+configurations_path = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\config.json"
+readings_path = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\readings.csv"
+readings_faults = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\readings_faults.csv"
+benchmark = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\readings_benchmark.csv"
+readings_extended_path = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\readings_extended.csv"
 
 
 # In[4]:
@@ -121,17 +125,17 @@ class SensorRegistry:
         cls = SENSOR_CLASSES.get(row['sensor_type'])
         if sensor_id in self._sensors or cls is None:
             if sensor_id in self._sensors and cls is None:
-                self.errors.append(f'{sensor_id} is duplicate and is different sensor : {row['sensor_type']}')
+                self.errors.append(f"{sensor_id} is duplicate and is different sensor : {row['sensor_type']}")
             else:
                 self.errors.append(f'{sensor_id} is duplicate')
             return
             
         if cls is None:
-            self.errors.append(f'{sensor_id} is not part of sensors,:{row['sensor_type']}!')
+            self.errors.append(f"{sensor_id} is not part of sensors,:{row['sensor_type']}!")
             return
         enabled = row['enabled'].strip().upper()=='TRUE'
         if not enabled:
-            self.errors.append(f'{sensor_id} is disable, location: {row['location']} ')
+            self.errors.append(f"{sensor_id} is disable, location: {row['location']} ")
         #creo el objeto de la clase y defino su tipo
         limits = self._thresholds[row['sensor_type']]
         self._sensors[sensor_id]= cls(

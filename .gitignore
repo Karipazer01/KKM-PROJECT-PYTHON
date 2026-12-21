@@ -1,0 +1,7 @@
+*.csv
+PROYECT_PYTHON_VSCODE.ipynb
+test.ipynb
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env

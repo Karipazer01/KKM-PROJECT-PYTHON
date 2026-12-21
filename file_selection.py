@@ -5,18 +5,18 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parent
 sensors_path = PROJECT_DIR / "sensors.csv"
 configurations_path = PROJECT_DIR / "config.json"
-readings_path = PROJECT_DIR / "readings_extended.csv"
+readings_path = PROJECT_DIR / "readings.csv"
 readings_faults = PROJECT_DIR / "readings_faults.csv"
 benchmark = PROJECT_DIR / "readings_benchmark.csv"
-readings = PROJECT_DIR / "readings.csv"
+readings_extended_path = PROJECT_DIR / "readings_extended.csv"
 
 
 # E10 - Dataset selection
 def select_file():
   files = {'faulty':('faulty readings',readings_faults),
            'benchmark':('benchmark',benchmark),
-           'extended':('extended readings',readings_path),
-           'readings':('readings',readings)
+           'extended':('extended readings',readings_extended_path),
+           'readings':('readings',readings_path)
            }
   while True:
       selected_input = input('Select the sensor file:\n1. Faulty\n2. Benchmark\n3. Extended\n4. Readings\n').strip().lower()

@@ -1,0 +1,50 @@
+{
+    "readings": [
+        {
+            "row": 6,
+            "sensor_id": "E01",
+            "timestamp": "2026-12-04T08:00:00",
+            "value": 420.0,
+            "status": "alert",
+            "alert": false
+        }
+    ],
+    "alerts": [
+        {
+            "row": 6,
+            "sensor_id": "E01",
+            "timestamp": "2026-12-04T08:00:00",
+            "value": 420.0,
+            "status": "alert",
+            "alert": false
+        }
+    ],
+    "errors": [
+        {
+            "row": 1,
+            "error": "T01 - Invalid value format: not-a-number"
+        },
+        {
+            "row": 2,
+            "error": "H01 - Invalid timestamp format: bad-date"
+        },
+        {
+            "row": 3,
+            "error": "Sensor UNKNOWN not found in registry."
+        },
+        {
+            "row": 4,
+            "error": "Sensor T05 is disabled."
+        },
+        {
+            "row": 5,
+            "error": "Sensor T99 delay 1.6s exceeds timeout 1.0s."
+        }
+    ],
+    "counts": {
+        "healthy": 0,
+        "alert": 1,
+        "failed": 4,
+        "skipped": 1
+    }
+}

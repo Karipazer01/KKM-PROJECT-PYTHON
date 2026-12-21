@@ -10,7 +10,7 @@ def collect_sequential(path, sensors, config):
     start = time.perf_counter()
 
     rows = list(read_row(path))
-    for row_number, row in enumerate(rows, start = 1):
+    for row_number, row in enumerate(rows, start=1):
         row_number, result, error = check_row((row_number, row), sensors, config)
         if error is None:
             results.append((row_number, result)) # list.append() takes exactly one argument --> use ((a, b))

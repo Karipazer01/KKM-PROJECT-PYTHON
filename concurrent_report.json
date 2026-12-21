@@ -1,0 +1,77 @@
+{
+    "readings": [
+        {
+            "row": 1,
+            "sensor_id": "T01",
+            "timestamp": "2026-12-03T09:00:00",
+            "value": 22.0,
+            "status": "alert",
+            "alert": false
+        },
+        {
+            "row": 2,
+            "sensor_id": "T02",
+            "timestamp": "2026-12-03T09:00:00",
+            "value": 35.0,
+            "status": "alert",
+            "alert": true
+        },
+        {
+            "row": 3,
+            "sensor_id": "H01",
+            "timestamp": "2026-12-03T09:00:00",
+            "value": 72.0,
+            "status": "alert",
+            "alert": "ALERTA HUMEDAD"
+        },
+        {
+            "row": 4,
+            "sensor_id": "E01",
+            "timestamp": "2026-12-03T09:00:00",
+            "value": 400.0,
+            "status": "alert",
+            "alert": false
+        }
+    ],
+    "alerts": [
+        {
+            "row": 1,
+            "sensor_id": "T01",
+            "timestamp": "2026-12-03T09:00:00",
+            "value": 22.0,
+            "status": "alert",
+            "alert": false
+        },
+        {
+            "row": 2,
+            "sensor_id": "T02",
+            "timestamp": "2026-12-03T09:00:00",
+            "value": 35.0,
+            "status": "alert",
+            "alert": true
+        },
+        {
+            "row": 3,
+            "sensor_id": "H01",
+            "timestamp": "2026-12-03T09:00:00",
+            "value": 72.0,
+            "status": "alert",
+            "alert": "ALERTA HUMEDAD"
+        },
+        {
+            "row": 4,
+            "sensor_id": "E01",
+            "timestamp": "2026-12-03T09:00:00",
+            "value": 400.0,
+            "status": "alert",
+            "alert": false
+        }
+    ],
+    "errors": [],
+    "counts": {
+        "healthy": 0,
+        "alert": 4,
+        "failed": 0,
+        "skipped": 0
+    }
+}
