@@ -3,12 +3,14 @@ from read_row import read_row
 from check_row import check_row
 
 def collect_sequential(path, sensors, config):
+    """Sequentially read, validate, and collect sensor readings, 
+    separating valid results from errors and measuring execution time."""
     results = []
     errors = []
     start = time.perf_counter()
 
     rows = list(read_row(path))
-    for row_number, row in enumerate(rows):
+    for row_number, row in enumerate(rows, start = 1):
         row_number, result, error = check_row((row_number, row), sensors, config)
         if error is None:
             results.append((row_number, result)) # list.append() takes exactly one argument --> use ((a, b))
