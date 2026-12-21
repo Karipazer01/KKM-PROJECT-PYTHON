@@ -1,0 +1,13 @@
+sensor_id,sensor_type,location,delay_ms,enabled
+T01,temperature,Lab-A,120,TRUE
+T02,temperature,Lab-B,150,TRUE
+H01,humidity,Lab-A,110,TRUE
+E01,energy,Lab-B,180,TRUE
+T03,temperature,Library,140,TRUE
+H02,humidity,Library,160,TRUE
+E02,energy,Workshop,180,TRUE
+T04,temperature,Workshop,170,TRUE
+H03,humidity,Lab-C,190,TRUE
+E03,energy,Lab-C,150,TRUE
+T05,temperature,Storage,100,FALSE
+T99,temperature,Remote-Room,1600,TRUE
