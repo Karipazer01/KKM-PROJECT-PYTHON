@@ -98,7 +98,6 @@ def main():
     print("E10 - RUNNABLE DEMO")
     file_name,file_path = select_file()
 
-    # Obtener la selección del modo y ejecutar la recolección
     mode, (results, errors, execution_time) = mode_selection(file_path, registry, config)
 
     print(f'Mode:{mode}')
