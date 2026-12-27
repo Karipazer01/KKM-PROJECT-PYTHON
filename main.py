@@ -1,5 +1,5 @@
 from SensorRegistry import SensorRegistry, SENSOR_CLASSES, load_json
-from read_row import read_row
+from read_row import load_csv, read_row
 from check_row import check_row
 from collect_sequential import collect_sequential
 from collect_concurrent import collect_concurrent
@@ -60,8 +60,8 @@ def main():
 
     # E06 - Error recovery
     print("E06 - ERROR RECOVERY")
-    failures = read_row(readings_faults)
-    for row_number, row in enumerate(failures, start=1):
+    failures = load_csv(readings_faults)
+    for row_number, row in enumerate(read_row(failures), start=1):
         row_number, result, error = check_row((row_number, row), registry._sensors, config)
 
         print(f"{row_number} - Result:", result)
