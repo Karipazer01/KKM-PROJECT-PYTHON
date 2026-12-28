@@ -18,14 +18,6 @@ import math
 # In[3]:
 
 
-sensors_path = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\sensors.csv"
-configurations_path = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\config.json"
-readings_path = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\readings.csv"
-readings_faults = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\readings_faults.csv"
-benchmark = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\readings_benchmark.csv"
-readings_extended_path = r"D:\Master\Programming in Python\ENG_STUDENT_FINAL\SHARED_DATA\readings_extended.csv"
-
-
 # In[4]:
 
 
@@ -41,20 +33,24 @@ class Sensor(ABC):
     @abstractmethod
     def condition(self,value):
         pass
+
 class TemperatureSensor(Sensor):
     sensor_type='temperature'
     def condition(self,value):
-        return is_out_of_range(value,self._low,self._high)
+        if is_out_of_range(value,self._low,self._high):
+            return 'TEMPERATURE ALERT'
+        
 class HumiditySensor(Sensor):
     sensor_type='humidity'
     def condition(self,value):
         if is_out_of_range(value,self._low,self._high):
-            return 'ALERTA HUMEDAD'
-            
+            return 'HUMIDITY ALERT'
+
 class EnergySensor(Sensor):
     sensor_type='energy'
     def condition(self,value):
-        return value > self._high
+        if value > self._high:
+            return 'ENERGY ALERT'
 
 
 
@@ -90,7 +86,6 @@ def load_json(path:str,required_keys)->dict:
         if sensor_type not in thresholds:
             raise ConfigurationErrors(f'{sensor_type} not match with{thresholds}')
     return configuration
-config=load_json(configurations_path, SENSOR_CLASSES.keys())
 
 
 # In[7]:
@@ -123,21 +118,23 @@ class SensorRegistry:
     def _register_row(self,row):
         sensor_id=row['sensor_id']
         cls = SENSOR_CLASSES.get(row['sensor_type'])
-        if sensor_id in self._sensors or cls is None:
-            if sensor_id in self._sensors and cls is None:
-                self.errors.append(f"{sensor_id} is duplicate and is different sensor : {row['sensor_type']}")
-            else:
-                self.errors.append(f'{sensor_id} is duplicate')
+
+        if sensor_id in self._sensors:
+            self.errors.append(f'{sensor_id} is duplicate')
             return
-            
+    
         if cls is None:
-            self.errors.append(f"{sensor_id} is not part of sensors,:{row['sensor_type']}!")
+            self.errors.append(f"{sensor_id} has unknown type: {row['sensor_type']}")
             return
+        
         enabled = row['enabled'].strip().upper()=='TRUE'
+
         if not enabled:
             self.errors.append(f"{sensor_id} is disable, location: {row['location']} ")
-        #creo el objeto de la clase y defino su tipo
+
+        # get the limits for the sensor type from the thresholds dictionary
         limits = self._thresholds[row['sensor_type']]
+
         self._sensors[sensor_id]= cls(
             sensor_id= sensor_id,
             location= row['location'],
@@ -146,16 +143,3 @@ class SensorRegistry:
             low = limits.get("min"),
             high = limits.get("max")
         )
-
-
-# In[9]:
-
-
-config=load_json(configurations_path, SENSOR_CLASSES.keys())
-registry = SensorRegistry(config["thresholds"])
-registry.load(sensors_path)
-prueba = registry._sensors["H01"]
-print(prueba.condition(50)) 
-print(registry.errors)
-print(config)
-

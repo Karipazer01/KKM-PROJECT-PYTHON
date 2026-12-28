@@ -14,15 +14,21 @@ def check_row(indexed_row, sensors, config):
     sensor = sensors[sensor_id]
 
     if not sensor._enabled:
-        return row_number, None, f"Sensor {sensor_id} is disabled."
+        return row_number, None, f"Sensor {sensor_id} is disabled."    
 
     # check timestamp
+    if row['timestamp'] is None:
+            return row_number, None, f"{sensor_id} - Missing timestamp field"
+    
     try:
         timestamp = datetime.fromisoformat(row["timestamp"])
     except ValueError:
         return row_number, None, f"{sensor_id} - Invalid timestamp format: {row['timestamp']}"
 
     # check value
+    if row['value'] is None:
+            return row_number, None, f"{sensor_id} - Missing value field"
+    
     try:
         value = float(row['value'])
 

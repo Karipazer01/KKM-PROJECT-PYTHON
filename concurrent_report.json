@@ -5,8 +5,8 @@
             "sensor_id": "T01",
             "timestamp": "2026-12-03T09:00:00",
             "value": 22.0,
-            "status": "alert",
-            "alert": false
+            "status": "healthy",
+            "alert": null
         },
         {
             "row": 2,
@@ -14,7 +14,7 @@
             "timestamp": "2026-12-03T09:00:00",
             "value": 35.0,
             "status": "alert",
-            "alert": true
+            "alert": "TEMPERATURE ALERT"
         },
         {
             "row": 3,
@@ -22,33 +22,25 @@
             "timestamp": "2026-12-03T09:00:00",
             "value": 72.0,
             "status": "alert",
-            "alert": "ALERTA HUMEDAD"
+            "alert": "HUMIDITY ALERT"
         },
         {
             "row": 4,
             "sensor_id": "E01",
             "timestamp": "2026-12-03T09:00:00",
             "value": 400.0,
-            "status": "alert",
-            "alert": false
+            "status": "healthy",
+            "alert": null
         }
     ],
     "alerts": [
         {
-            "row": 1,
-            "sensor_id": "T01",
-            "timestamp": "2026-12-03T09:00:00",
-            "value": 22.0,
-            "status": "alert",
-            "alert": false
-        },
-        {
             "row": 2,
             "sensor_id": "T02",
             "timestamp": "2026-12-03T09:00:00",
             "value": 35.0,
             "status": "alert",
-            "alert": true
+            "alert": "TEMPERATURE ALERT"
         },
         {
             "row": 3,
@@ -56,21 +48,13 @@
             "timestamp": "2026-12-03T09:00:00",
             "value": 72.0,
             "status": "alert",
-            "alert": "ALERTA HUMEDAD"
-        },
-        {
-            "row": 4,
-            "sensor_id": "E01",
-            "timestamp": "2026-12-03T09:00:00",
-            "value": 400.0,
-            "status": "alert",
-            "alert": false
+            "alert": "HUMIDITY ALERT"
         }
     ],
     "errors": [],
     "counts": {
-        "healthy": 0,
-        "alert": 4,
+        "healthy": 2,
+        "alert": 2,
         "failed": 0,
         "skipped": 0
     }

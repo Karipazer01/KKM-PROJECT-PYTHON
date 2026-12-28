@@ -16,7 +16,7 @@ def generate_file(results,errors,counts,filename):
         "sensor_id":sensor_id,
         "timestamp":timestamp,
         "value":value,
-        "status": "alert" if alert is not None else "healthy",
+        "status": "alert" if alert else "healthy",
         "alert":alert,
     }
 

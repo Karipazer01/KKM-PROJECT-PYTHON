@@ -14,10 +14,10 @@ def aggregate_results (results,errors):
   for _,result in results:
     sensor_id,timestamp,value,alert = result
 
-    if alert is None:
-      counts['healthy']+=1
-    else:
+    if alert:
       counts['alert']+=1
+    else:
+      counts['healthy']+=1
 
   for _,error in errors:
     if 'disabled' in error.lower():
