@@ -61,7 +61,7 @@ def main():
     # E06 - Error recovery
     print("E06 - ERROR RECOVERY")
     failures = load_csv(readings_faults)
-    for row_number, row in read_row(failures):
+    for row_number, row in enumerate(read_row(failures), start=1):
         row_number, result, error = check_row((row_number, row), registry._sensors, config)
 
         print(f"{row_number} - Result:", result)

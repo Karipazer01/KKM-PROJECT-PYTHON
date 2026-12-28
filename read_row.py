@@ -6,4 +6,4 @@ def load_csv(path):
 
 def read_row(rows):
     for row in rows:
-        yield 
+        yield row
