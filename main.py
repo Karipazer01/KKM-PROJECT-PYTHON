@@ -11,7 +11,6 @@ from file_selection import (
     readings_path, readings_faults, benchmark, select_file
 )
 from mode_selection import mode_selection
-from speed_up import speed_up
 
 
 def main():
