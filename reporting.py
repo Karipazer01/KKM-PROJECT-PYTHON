@@ -22,8 +22,6 @@ def generate_file(results,errors,counts,filename):
 
     readings.append(reading)
 
-  ''
-
   # readings sorted in row order: 1,2,3 ......
   readings.sort(key=lambda r: r["row"])
 
@@ -49,3 +47,19 @@ def generate_file(results,errors,counts,filename):
     json.dump(report,file,indent=4)
 
   return report
+
+def benchmark_report(seq_time, con_time, total_input):
+    """Record the execution times of both benchmark modes."""
+
+    report = {
+        "dataset": "readings_benchmark.csv",
+        "total_rows": total_input,
+        "sequential_time_seconds": seq_time,
+        "concurrent_time_seconds": con_time,
+        "speedup": round(seq_time / con_time, 4) if con_time > 0 else None
+    }
+
+    with open("benchmark_times.json", "w") as file:
+        json.dump(report, file, indent=4)
+
+    return report
