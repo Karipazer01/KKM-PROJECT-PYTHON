@@ -5,7 +5,7 @@ from collect_sequential import collect_sequential
 from collect_concurrent import collect_concurrent
 from equivalence import aggregate_results, check_process
 from assertion import assert_results
-from reporting import generate_file
+from reporting import generate_file,benchmark_report
 from file_selection import (
     sensors_path, configurations_path, readings_extended_path,
     readings_path, readings_faults, benchmark, select_file
@@ -19,6 +19,14 @@ def main():
     config = load_json(configurations_path, SENSOR_CLASSES.keys())
     registry = SensorRegistry(config["thresholds"])
     registry.load(sensors_path)
+
+
+
+    # E10* - File selection
+    file_name,file_path = select_file()
+    mode, (results, errors, execution_time) = mode_selection(file_path, registry, config)
+
+    
     test = registry._sensors["H01"]
     print(test.condition(15))
     print(registry.errors)
@@ -91,14 +99,11 @@ def main():
 
     total = check_process(benchmark, b_seq_results, b_seq_errors, b_con_results, b_con_errors)
     assert_results(b_seq_results, b_seq_errors, b_con_results, b_con_errors, total)
-    speed_up(b_seq_time, b_con_time)
-
+    
+    benchmark_report(b_seq_time, b_con_time, total)
 
     # E10 - Runnable demo
     print("E10 - RUNNABLE DEMO")
-    file_name,file_path = select_file()
-
-    mode, (results, errors, execution_time) = mode_selection(file_path, registry, config)
 
     print(f'Mode:{mode}')
 
