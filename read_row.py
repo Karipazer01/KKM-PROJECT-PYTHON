@@ -1,9 +1,9 @@
 import csv
 
-def load_csv(path):
+def read_row(path):
+    """Open the CSV file and yield its rows one by one."""
     with open(path, encoding= 'latin-1') as f:
-        return list(csv.DictReader(f))
+        rows = csv.DictReader(f)
 
-def read_row(rows):
-    for row in rows:
-        yield row
+        for row in rows:
+            yield row

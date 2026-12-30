@@ -7,3 +7,11 @@ __pycache__/
 .env
 test_validation.py
 text.tex
+README_FEEDBACK.md
+
+benchmark_times.json
+concurrent_report.json
+faulty readings_concurrent.json
+faulty readings_sequential.json
+readings_sequential.json
+sequential_report.json

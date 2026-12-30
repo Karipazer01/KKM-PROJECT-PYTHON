@@ -1,4 +1,4 @@
-from read_row import load_csv, read_row
+from read_row import read_row
 
 
 # E07 - Safe results
@@ -31,8 +31,8 @@ def aggregate_results (results,errors):
 def check_process (filepath,seq_results,seq_errors,con_results,con_errors):
     """Every row number (1..N) must be handled exactly once in each mode."""
 
-    rows = load_csv(filepath)
-    total_input = sum(1 for _ in read_row(rows))
+    rows = read_row(filepath)
+    total_input = sum(1 for _ in rows)
     expected_indices = set(range(1,total_input+1)) 
 
     seq_indices = [row_number for row_number, _ in seq_results] + [row_number for row_number, _ in seq_errors]

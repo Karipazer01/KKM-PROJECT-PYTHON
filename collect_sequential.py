@@ -1,5 +1,5 @@
 import time
-from read_row import load_csv, read_row
+from read_row import read_row
 from check_row import check_row
 
 def collect_sequential(path, sensors, config):
@@ -9,8 +9,8 @@ def collect_sequential(path, sensors, config):
     errors = []
     start = time.perf_counter()
 
-    rows = load_csv(path)
-    for row_number, row in enumerate(read_row(rows), start=1):
+    rows = read_row(path)
+    for row_number, row in enumerate(rows, start=1):
         row_number, result, error = check_row((row_number, row), sensors, config)
         if error is None:
             results.append((row_number, result)) # list.append() takes exactly one argument --> use ((a, b))
