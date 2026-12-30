@@ -5,5 +5,3 @@ __pycache__/
 *.pyc
 .env
 explain_test_validation.py
-text.tex
-README_FEEDBACK.md

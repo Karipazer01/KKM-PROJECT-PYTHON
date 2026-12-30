@@ -60,7 +60,7 @@ def load_json(path:str,required_keys)->dict:
         raise ConfigurationErrors(f'Max workers is invalid:{workers}!!')
     timeout = configuration.get("timeout_seconds")
     if (not isinstance(timeout,(int,float)) or isinstance(timeout, bool)or 
-        not math.isfinite(timeout) or timeout<0):
+        not math.isfinite(timeout) or timeout<=0):
         raise ConfigurationErrors(f'timeout_second is invalid:{timeout} !!')
     thresholds = configuration.get("thresholds")
     for sensor_type in required_keys:
