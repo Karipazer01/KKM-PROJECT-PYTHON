@@ -56,7 +56,7 @@ def load_json(path:str,required_keys)->dict:
         configuration = json.load(f)
     #MAX_WORKERS
     workers = configuration.get("max_workers")
-    if not isinstance(workers,int) or isinstance(workers, bool) or workers<0:
+    if not isinstance(workers,int) or isinstance(workers, bool) or workers<=0:
         raise ConfigurationErrors(f'Max workers is invalid:{workers}!!')
     timeout = configuration.get("timeout_seconds")
     if (not isinstance(timeout,(int,float)) or isinstance(timeout, bool)or 
