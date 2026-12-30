@@ -1,25 +1,16 @@
-#!/usr/bin/env python
-# coding: utf-8
-
-# In[1]:
-
-
-# get_ipython().system('pip install pandas')
-
-
-# In[2]:
-
-
 import pandas as pd
 import json
 import math
 
-
-# In[3]:
-
-
-# In[4]:
-
+def is_out_of_range(value, low, high):
+    """Pura: True si value cae fuera de [low, high]. Los límites pueden ser None."""
+    if low is not None and value < low:
+        return True
+    if high is not None and value > high:
+        return True
+    return False
+class ConfigurationErrors(Exception):
+    'Error in the configuration'
 
 from abc import ABC, abstractmethod
 class Sensor(ABC):
@@ -52,21 +43,11 @@ class EnergySensor(Sensor):
         if value > self._high:
             return 'ENERGY ALERT'
 
-
-
-# In[5]:
-
-
 SENSOR_CLASSES = {
     'temperature':TemperatureSensor,
     'humidity': HumiditySensor,
     'energy':EnergySensor
 }
-class ConfigurationErrors(Exception):
-    'Error in the configuration'
-
-
-# In[6]:
 
 
 #required is the keys in SENSOR CLASSES
@@ -88,19 +69,7 @@ def load_json(path:str,required_keys)->dict:
     return configuration
 
 
-# In[7]:
 
-
-def is_out_of_range(value, low, high):
-    """Pura: True si value cae fuera de [low, high]. Los límites pueden ser None."""
-    if low is not None and value < low:
-        return True
-    if high is not None and value > high:
-        return True
-    return False
-
-
-# In[8]:
 
 
 class SensorRegistry:

@@ -1,7 +1,7 @@
 {
     "dataset": "readings_benchmark.csv",
     "total_rows": 80,
-    "sequential_time_seconds": 13.008208699999614,
-    "concurrent_time_seconds": 3.327619599999707,
-    "speedup": 3.9092
+    "sequential_time_seconds": 12.448372999991989,
+    "concurrent_time_seconds": 3.1634616999945138,
+    "speedup": 3.935
 }

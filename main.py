@@ -26,10 +26,8 @@ def main():
     mode, (results, errors, execution_time) = mode_selection(file_path, registry, config)
 
     
-    test = registry._sensors["H01"]
-    print(test.condition(15))
-    print(registry.errors)
-    print(config)
+    print(f'E01 Sensor Registration and E02 OPP model{list(registry._sensors.keys())}')
+    print(f'Errors from the registry: {registry.errors}')
 
 
     # E03 - Sequential collection
