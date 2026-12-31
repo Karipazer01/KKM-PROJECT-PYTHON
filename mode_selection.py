@@ -4,6 +4,12 @@ from collect_concurrent import collect_concurrent
 
 # E10 - Execution mode selection
 def mode_selection(selected_path, registry, config):
+    """
+       Prompt the user to select the execution mode (sequential or concurrent) and
+       execute the corresponding collection function.
+
+       Returns a tuple containing the selected mode and the results, errors, and execution time.
+    """
     modes = ['sequential','concurrent']
 
     while True:
