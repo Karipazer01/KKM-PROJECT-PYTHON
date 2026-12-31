@@ -84,8 +84,9 @@ def main():
     seq_counts = aggregate_results(seq_results,seq_errors)
     con_counts = aggregate_results(con_results,con_errors)
 
-    seq_report = generate_file(seq_results,seq_errors,seq_counts,"sequential_report")
-    con_report = generate_file(con_results,con_errors,con_counts,"concurrent_report")
+    #This was for creating the sequential and concurrent reports, but it is commented out because it was not requested in the assignment.
+    #seq_report = generate_file(seq_results,seq_errors,seq_counts,"sequential_report")
+    #con_report = generate_file(con_results,con_errors,con_counts,"concurrent_report")
 
 
     # E09 - Benchmark
@@ -97,7 +98,8 @@ def main():
     total = check_process(benchmark, b_seq_results, b_seq_errors, b_con_results, b_con_errors)
     assert_results(b_seq_results, b_seq_errors, b_con_results, b_con_errors, total)
     
-    benchmark_report(b_seq_time, b_con_time, total)
+    #This was for creating the benchmark report, but it is commented out because it was not requested in the assignment.
+    #benchmark_report(b_seq_time, b_con_time, total)
 
     # E10 - Runnable demo
     print("E10 - RUNNABLE DEMO")
