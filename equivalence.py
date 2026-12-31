@@ -3,12 +3,12 @@ from read_row import read_row
 
 # E07 - Safe results
 def aggregate_results (results,errors):
-"""
+  """
     Classify and count processed sensor readings and errors.
-    
+
     Returns a dictionary containing the healthy, alert,
     failed and skipped counts.
-"""
+  """
 
   counts = {
       "healthy" : 0,
