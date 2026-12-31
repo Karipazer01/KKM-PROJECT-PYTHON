@@ -2,7 +2,6 @@ import json
 
 
 # E08 - Reports
-#Creating json file : Export sorted readings, alerts, failure details and healthy/alert/failed/skipped counts .
 
 def generate_file(results,errors,counts,filename):
   """
