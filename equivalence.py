@@ -3,6 +3,12 @@ from read_row import read_row
 
 # E07 - Safe results
 def aggregate_results (results,errors):
+"""
+    Classify and count processed sensor readings and errors.
+    
+    Returns a dictionary containing the healthy, alert,
+    failed and skipped counts.
+"""
 
   counts = {
       "healthy" : 0,
@@ -29,7 +35,10 @@ def aggregate_results (results,errors):
 
 
 def check_process (filepath,seq_results,seq_errors,con_results,con_errors):
-    """Every row number (1..N) must be handled exactly once in each mode."""
+    """Every row number (1..N) must be handled exactly once in each mode.
+      
+       Returns the total number of processed rows.
+    """
 
     rows = read_row(filepath)
     total_input = sum(1 for _ in rows)
