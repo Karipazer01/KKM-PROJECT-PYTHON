@@ -31,6 +31,7 @@ def main():
 
 
     # E03 - Sequential collection
+    print('\n')
     print("E03 - SEQUENTIAL COLLECTION")
     seq_results, seq_errors, seq_time = collect_sequential(readings_path, registry._sensors, config)
 
@@ -42,6 +43,7 @@ def main():
 
 
     # E04 - Concurrent collection
+    print('\n')
     print("E04 - CONCURRENT COLLECTION")
     con_results, con_errors, con_time = collect_concurrent(readings_path, registry._sensors, config)
 
@@ -53,6 +55,7 @@ def main():
 
 
     # E05 - Alert rules
+    print('\n')
     print("E05 - ALERT RULES")
     t = registry._sensors['T01']
     h = registry._sensors['H01']
@@ -64,6 +67,7 @@ def main():
 
 
     # E06 - Error recovery
+    print('\n')
     print("E06 - ERROR RECOVERY")
     failures = read_row(readings_faults)
     for row_number, row in enumerate(failures, start=1):
@@ -74,12 +78,14 @@ def main():
 
 
     # E07 - Safe results
+    print('\n')
     print("E07 - SAFE RESULTS")
     total_input = check_process(readings_path,seq_results,seq_errors,con_results,con_errors)
     assert_results(seq_results,seq_errors,con_results,con_errors,total_input)
 
 
     # E08 - Reports
+    print('\n')
     print("E08 - REPORTS")
     seq_counts = aggregate_results(seq_results,seq_errors)
     con_counts = aggregate_results(con_results,con_errors)
@@ -91,7 +97,9 @@ def main():
 
     # E09 - Benchmark
     #Using both modes to work on the benchmark file
+    print('\n')
     print("E09 - BENCHMARK")
+
     b_seq_results,b_seq_errors,b_seq_time = collect_sequential(benchmark,registry._sensors,config)
     b_con_results,b_con_errors,b_con_time = collect_concurrent(benchmark,registry._sensors,config)
 
@@ -102,16 +110,17 @@ def main():
     #benchmark_report(b_seq_time, b_con_time, total)
 
     # E10 - Runnable demo
+    print('\n')
     print("E10 - RUNNABLE DEMO")
 
     print(f'Mode:{mode}')
 
-    print('\n\nResults:')
+    print('\nResults:')
     for result in results:
         print(result)
         print('\n')
 
-    print("\n\nErrors:")
+    print("\nErrors:")
     for error in errors:
         print(error)
         print('\n')
