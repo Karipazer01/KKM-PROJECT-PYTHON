@@ -3,6 +3,9 @@ from datetime import datetime
 import math
 
 def check_row(indexed_row, sensors, config):
+    """Check one row: sensor exists, sensor enabled, timestamp present and valid, 
+    value present and finite, delay within timeout. Then return the alert.
+    Returns (row_number, result, None) or (row_number, None, error)."""
     row_number, row = indexed_row # unpack tuple
 
     # check if sensor exists and is enabled
