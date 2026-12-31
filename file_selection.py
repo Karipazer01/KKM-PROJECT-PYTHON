@@ -25,9 +25,7 @@ def select_file():
             }
     while True:
         selected_input = input('Select the sensor file:\n1. Faulty\n2. Benchmark\n3. Extended\n4. Readings\n').strip().lower()
-
-        selected_input = {"1": "faulty", "2": "benchmark", "3": "extended", "4": "readings"}.get(selected_input, selected_input)
-
+        
         if selected_input in files:
             return files[selected_input]
 
