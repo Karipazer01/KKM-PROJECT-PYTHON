@@ -5,6 +5,11 @@ import json
 #Creating json file : Export sorted readings, alerts, failure details and healthy/alert/failed/skipped counts .
 
 def generate_file(results,errors,counts,filename):
+  """
+    Generate a JSON report containing sorted readings, alerts, errors, and counts.
+
+    Returns the report as a dictionary.
+  """
   readings = []
   alerts = []
   failures = []
@@ -49,7 +54,12 @@ def generate_file(results,errors,counts,filename):
   return report
 
 def benchmark_report(seq_time, con_time, total_input):
-    """Record the execution times of both benchmark modes."""
+    """
+       Generates a benchmark report.
+
+       Returns a dictionary containing the dataset, total rows, sequential time,
+       concurrent time, and speedup factor.
+    """
 
     report = {
         "dataset": "readings_benchmark.csv",
